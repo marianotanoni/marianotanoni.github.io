@@ -1,8 +1,4 @@
-/**
- * Mariano Tanoni · Portfolio
- * Navegación suave, menú móvil, fondo de circuitos animado,
- * foto rotativa y animación de entrada de las tarjetas.
- */
+/*-------------* Mariano Tanoni · Portfolio *------------*/
 (function () {
   'use strict';
 
