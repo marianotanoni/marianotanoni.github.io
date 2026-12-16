@@ -1,0 +1,15 @@
+{
+  "name": "mariano-tanoni-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio personal de Mariano Alberto Tanoni",
+  "scripts": {
+    "build": "sass assets/scss/main.scss assets/css/styles.css --no-source-map --style=expanded",
+    "watch": "sass assets/scss/main.scss assets/css/styles.css --no-source-map --style=expanded --watch"
+  },
+  "author": "Mariano Alberto Tanoni",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.109.0"
+  },
+  "private": true
+}

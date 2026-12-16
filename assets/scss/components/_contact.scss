@@ -1,0 +1,62 @@
+// ==========================================================================
+// Contacto
+// ==========================================================================
+
+@use "../abstracts/mixins" as *;
+
+.contact {
+  .eyebrow {
+    color: var(--hero-accent);
+  }
+
+  h2 {
+    margin-bottom: 12px;
+  }
+
+  &__sub {
+    max-width: 52ch;
+    margin-bottom: 32px;
+    color: var(--hero-muted);
+    font-size: 19px;
+  }
+
+  &__grid {
+    display: grid;
+    font-style: normal;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  &__item {
+    @include hero-tile;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px 20px;
+
+    .icon {
+      background: color-mix(in srgb, var(--hero-accent) 18%, transparent);
+      color: var(--hero-accent);
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    small {
+      @include mono-label(11px);
+      color: var(--hero-muted);
+    }
+
+    a,
+    span {
+      color: var(--hero-ink);
+      font-size: 16px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+  }
+}

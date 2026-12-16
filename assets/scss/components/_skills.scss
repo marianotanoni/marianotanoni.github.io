@@ -1,0 +1,80 @@
+// ==========================================================================
+// Habilidades
+// ==========================================================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.skill {
+  @include lift-on-hover;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: $radius-lg;
+  background: var(--bg);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .icon {
+    transition: background-color 0.25s, color 0.25s, transform 0.25s;
+  }
+
+  &:hover .icon {
+    background: var(--accent);
+    color: var(--surface);
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  // Lo que todavía estoy aprendiendo: borde punteado y sin sombra.
+  &--learning {
+    border-style: dashed;
+    background: transparent;
+    box-shadow: none;
+
+    &:hover {
+      box-shadow: none;
+    }
+
+    .chips li {
+      border-style: dashed;
+      background: transparent;
+      color: var(--muted);
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: $radius-sm;
+    background: var(--bg);
+    font-size: 14px;
+    transition: transform 0.2s, border-color 0.2s, color 0.2s;
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+  }
+}

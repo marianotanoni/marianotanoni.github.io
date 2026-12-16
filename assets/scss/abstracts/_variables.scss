@@ -1,0 +1,52 @@
+// ==========================================================================
+// Variables
+// Paleta azul (única paleta del sitio), tipografías y medidas.
+// ==========================================================================
+
+// Paleta clara
+$light: (
+  "bg": #f3f5f8,
+  "surface": #ffffff,
+  "ink": #141c26,
+  "muted": #586474,
+  "line": #dae0e8,
+  "accent": #1b5f99,
+  "accent-soft": #e2edf7,
+  "hero-bg": #0f2742,
+  "hero-ink": #f1f7f4,
+  "hero-muted": #b5c9de,
+  "hero-accent": #5cc8f0,
+  "shadow": (0 1px 2px rgba(15, 39, 66, 0.06), 0 6px 18px rgba(15, 39, 66, 0.08)),
+  "shadow-hover": (0 3px 6px rgba(15, 39, 66, 0.08), 0 18px 36px rgba(15, 39, 66, 0.18)),
+);
+
+// Paleta oscura (solo los valores que cambian)
+$dark: (
+  "bg": #0f141a,
+  "surface": #171e27,
+  "ink": #e8ecf1,
+  "muted": #98a4b3,
+  "line": #283340,
+  "accent": #6cbcf0,
+  "accent-soft": #1a2a3a,
+  "hero-bg": #0b1d33,
+  "shadow": (0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.28)),
+  "shadow-hover": (0 3px 6px rgba(0, 0, 0, 0.35), 0 18px 36px rgba(0, 0, 0, 0.5)),
+);
+
+// Tipografías
+$font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+$font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+// Medidas
+$container: 1040px;
+$gutter: 24px;
+$radius-sm: 8px;
+$radius: 12px;
+$radius-lg: 14px;
+$topbar-height: 60px;
+
+// Puntos de corte
+$bp-xs: 520px;
+$bp-sm: 640px;
+$bp-md: 760px;

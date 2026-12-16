@@ -1,0 +1,52 @@
+// ==========================================================================
+// Mixins
+// ==========================================================================
+
+@use "variables" as *;
+
+// Media query por ancho máximo.
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+// Vuelca un mapa de Sass como propiedades personalizadas de CSS.
+@mixin custom-properties($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
+}
+
+// Tarjeta que se eleva al pasar el mouse.
+@mixin lift-on-hover($distance: 4px) {
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-$distance);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+}
+
+// Bloque semitransparente sobre el fondo oscuro de portada y contacto.
+@mixin hero-tile {
+  border: 1px solid color-mix(in srgb, var(--hero-accent) 35%, transparent);
+  border-radius: $radius;
+  background: color-mix(in srgb, var(--hero-bg) 72%, transparent);
+  transition: background-color 0.25s, transform 0.25s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--hero-accent) 16%, var(--hero-bg));
+    transform: translateY(-3px);
+  }
+}
+
+// Texto técnico en monoespaciada y mayúsculas.
+@mixin mono-label($size: 13px, $spacing: 0.08em) {
+  font-family: $font-mono;
+  font-size: $size;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}

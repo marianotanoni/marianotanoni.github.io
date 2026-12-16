@@ -1,0 +1,74 @@
+// ==========================================================================
+// Proyectos
+// ==========================================================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.project {
+  @include lift-on-hover;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: $radius-lg;
+  background: var(--surface);
+
+  &__art {
+    display: grid;
+    place-items: center;
+    height: 120px;
+    background: var(--hero-bg);
+    color: var(--hero-accent);
+    font-family: var(--font-mono);
+    font-size: 14px;
+
+    pre {
+      margin: 0;
+      font: inherit;
+      line-height: 1.5;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  &__tech {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  // Lugar reservado para próximos proyectos.
+  &--empty {
+    border-style: dashed;
+    background: transparent;
+    box-shadow: none;
+
+    &:hover {
+      box-shadow: none;
+    }
+
+    .project__art {
+      border-bottom: 1px dashed var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 30px;
+    }
+  }
+}
