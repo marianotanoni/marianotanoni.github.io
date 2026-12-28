@@ -1,0 +1,213 @@
+// ==========================================================================
+// Experiencia: barra de años y línea de tiempo
+// ==========================================================================
+
+@use "sass:list";
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Barra de trayectoria
+.span-bar {
+  margin: 0 0 44px;
+
+  .bar {
+    display: flex;
+    gap: 4px;
+    height: 16px;
+
+    span {
+      position: relative;
+      border-radius: 4px;
+      background: var(--accent);
+      transition: transform 0.2s, opacity 0.2s;
+
+      // Las etapas más antiguas se ven más tenues.
+      $opacities: (0.3, 0.45, 0.6, 0.8);
+
+      @each $opacity in $opacities {
+        &:nth-child(#{list.index($opacities, $opacity)}) {
+          opacity: $opacity;
+        }
+      }
+
+      &:hover {
+        opacity: 1;
+        transform: scaleY(1.5);
+      }
+
+      // Tooltip con empresa y años.
+      &::after {
+        content: attr(data-label);
+        position: absolute;
+        bottom: 150%;
+        left: 50%;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 12px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-50%);
+        transition: opacity 0.2s;
+      }
+
+      &:first-child::after {
+        left: 0;
+        transform: none;
+      }
+
+      &:last-child::after {
+        right: 0;
+        left: auto;
+        transform: none;
+      }
+
+      &:hover::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  .years {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      white-space: nowrap;
+    }
+
+    @include below($bp-sm) {
+      display: none;
+    }
+  }
+
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}
+
+// Línea de tiempo
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px var(--accent-soft);
+  }
+}
+
+.tl {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 0 32px;
+
+    &:last-child .what {
+      padding-bottom: 0;
+    }
+
+    &.current .what::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+  }
+
+  .when {
+    padding-top: 22px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .what {
+    position: relative;
+    padding: 0 0 20px 32px;
+    border-left: 2px solid var(--line);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      background: var(--bg);
+    }
+  }
+
+  @include below($bp-sm) {
+    li {
+      grid-template-columns: 1fr;
+    }
+
+    .when {
+      padding: 0 0 6px 34px;
+      border-left: 2px solid var(--line);
+      text-align: left;
+    }
+
+    .what::before {
+      top: -22px;
+    }
+  }
+}
+
+// Tarjeta de puesto
+.card {
+  @include lift-on-hover;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: $radius-lg;
+  background: var(--bg);
+
+  h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .org {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+}

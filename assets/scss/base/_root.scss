@@ -1,0 +1,22 @@
+// ==========================================================================
+// Tokens de color
+// Se exponen como propiedades CSS porque el modo oscuro cambia en vivo
+// y el JavaScript del fondo de circuitos los lee.
+// ==========================================================================
+
+@use "sass:meta";
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+:root {
+  @include custom-properties($light);
+  --font-body: #{meta.inspect($font-body)};
+  --font-mono: #{meta.inspect($font-mono)};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include custom-properties($dark);
+    color-scheme: dark;
+  }
+}

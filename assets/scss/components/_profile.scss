@@ -1,0 +1,43 @@
+// ==========================================================================
+// Perfil y recorrido profesional
+// ==========================================================================
+
+@use "../abstracts/mixins" as *;
+
+.profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px 48px;
+  font-size: 19px;
+
+  p {
+    max-width: 60ch;
+  }
+}
+
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+
+  span {
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    &.now {
+      background: var(--accent);
+      color: var(--bg);
+    }
+  }
+
+  i {
+    color: var(--muted);
+    font-style: normal;
+  }
+}

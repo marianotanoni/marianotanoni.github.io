@@ -1,0 +1,24 @@
+// ==========================================================================
+// Mariano Tanoni · Portfolio
+// Punto de entrada de Sass. Se compila a assets/css/styles.css con:
+//   npm run build   (una vez)
+//   npm run watch   (recompila al guardar)
+// ==========================================================================
+
+// Base
+@use "base/root";
+@use "base/base";
+
+// Estructura
+@use "layout/nav";
+@use "layout/sections";
+
+// Componentes
+@use "components/hero";
+@use "components/profile";
+@use "components/timeline";
+@use "components/education";
+@use "components/skills";
+@use "components/projects";
+@use "components/contact";
+@use "components/utilities";

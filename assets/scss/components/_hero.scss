@@ -1,0 +1,183 @@
+// ==========================================================================
+// Portada: texto, botones, foto rotativa y datos destacados
+// ==========================================================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.hero-inner {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 32px 56px;
+  padding: 64px $gutter 40px;
+
+  @include below($bp-xs) {
+    padding-top: 40px;
+  }
+}
+
+.hero-text {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.role {
+  @include mono-label(13px, 0.06em);
+  margin: 0;
+  color: var(--hero-accent);
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--hero-muted);
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1.5px solid var(--hero-accent);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background: var(--hero-accent);
+    color: var(--hero-bg);
+  }
+
+  &--ghost {
+    color: var(--hero-accent);
+  }
+}
+
+// Foto con varias imágenes que rotan
+.photo-box {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  width: 230px;
+  height: 230px;
+  padding: 6px;
+  border: 2px solid var(--hero-accent);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--hero-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.3s;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+
+  &__frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--hero-bg);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.9s ease, transform 1.4s ease;
+
+    &.on {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @include below($bp-xs) {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--hero-accent) 30%, transparent);
+    transition: background-color 0.3s, transform 0.3s;
+
+    &.on {
+      background: var(--hero-accent);
+      transform: scale(1.35);
+    }
+  }
+}
+
+// Datos destacados
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  padding: 0 $gutter 56px;
+}
+
+.stat {
+  @include hero-tile;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 20px;
+
+  b {
+    color: var(--hero-accent);
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  span {
+    color: var(--hero-muted);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
