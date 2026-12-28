@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+<<<<<<< HEAD
 Sitemap: https://tu-dominio.com/sitemap.xml
+=======
+Sitemap: https://marianotanoni.github.io/sitemap.xml
+>>>>>>> 6b3a3d3bc2508dc5112ff2296f51009ffa29b617

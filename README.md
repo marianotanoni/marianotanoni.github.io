@@ -9,6 +9,10 @@ portfolio/
 ├── index.html            Página principal (con SEO y datos estructurados)
 ├── robots.txt            Indicaciones para buscadores
 ├── sitemap.xml           Mapa del sitio
+<<<<<<< HEAD
+=======
+├── google40415ea8c55cc848.html   Verificación de Google Search Console (no borrar)
+>>>>>>> 6b3a3d3bc2508dc5112ff2296f51009ffa29b617
 ├── package.json          Scripts para compilar Sass
 ├── README.md
 └── assets/
@@ -40,9 +44,17 @@ npm run watch     # recompila cada vez que guardás
 
 Los colores se cambian en `assets/scss/abstracts/_variables.scss` (mapas `$light` y `$dark`).
 
+<<<<<<< HEAD
 ## Antes de publicar
 
 Reemplazá `https://tu-dominio.com` por tu dominio real en:
+=======
+## Publicación
+
+El sitio se publica con GitHub Pages en https://marianotanoni.github.io/
+
+Si algún día usás un dominio propio, reemplazá `https://marianotanoni.github.io` en:
+>>>>>>> 6b3a3d3bc2508dc5112ff2296f51009ffa29b617
 
 - `index.html` (canonical, Open Graph, Twitter y JSON-LD)
 - `robots.txt`
